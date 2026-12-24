@@ -31,9 +31,9 @@ public static void main(String[] args) {
 		case OPCION_MENU_INFORMACION_EVENTO:
 			asiento.estadisticas();
 			break;		
-		}System.out.printf("Seleccionó la opción %d", opcionSeleccionada);
+		}System.out.printf("SeleccionÃ³ la opciÃ³n %d", opcionSeleccionada);
 	} while (opcionSeleccionada != OPCION_MENU_SALIR);
-	System.out.printf("Seleccionó la opción %d", opcionSeleccionada);
+	System.out.printf("SeleccionÃ³ la opciÃ³n %d", opcionSeleccionada);
 }
 
 
@@ -47,14 +47,17 @@ private static int menu() {
 	System.out.println("3. ESTADISTICAS DEL EVENTO");	
 	System.out.println("4. EXIT");
 	
-	System.out.println("--------------------------------- \n  *POR FAVOR DIGITE UNA OPCIÓN* \n---------------------------------");
+	System.out.println("--------------------------------- \n  *POR FAVOR DIGITE UNA OPCIÃ“N* \n---------------------------------");
 	
 			
+	if (!scanner.hasNext()) return OPCION_MENU_SALIR;
 	try {
 		int opcionSeleccionada = scanner.nextInt();
 		return opcionSeleccionada;
 	} catch (java.util.InputMismatchException ime) {
-		System.out.println("\n Solo se permiten números \n");
+		if (scanner.hasNext()) scanner.next();
+		else return OPCION_MENU_SALIR;
+		System.out.println("\n Solo se permiten nÃºmeros \n");
 	}
 	return 0;
 }
@@ -65,8 +68,10 @@ private static void comprarEntrada() {
 	int comprarFila,comprarColumna;
 	do {
 		System.out.println("\nIngresa la fila");
+		if (!scanner.hasNextInt()) { if (scanner.hasNext()) scanner.next(); return; }
 		comprarFila = scanner.nextInt();
 		System.out.println("\nIngresa la columna");
+		if (!scanner.hasNextInt()) { if (scanner.hasNext()) scanner.next(); return; }
 		comprarColumna = scanner.nextInt();
 		verificar = asiento.verificarVoleto(comprarFila, comprarColumna);
 	} while (!verificar);

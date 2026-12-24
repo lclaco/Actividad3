@@ -1,0 +1,1 @@
+public class Smoke { public static void main(String[] args) {evento.Asiento a=new evento.Asiento(11,9);a.llenarEvento();if(a.verificarVoleto(-1,1)||a.verificarVoleto(0,1)||!a.verificarVoleto(1,1))throw new AssertionError();a.comprarEntrada(1,1);a.comprarEntrada(1,1);if(a.getEntrada()!=1||a.getEntradaVendida()!=100000||a.verificarVoleto(1,1))throw new AssertionError();}}

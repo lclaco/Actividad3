@@ -14,6 +14,7 @@ public class Asiento {
 		super();
 		this.fila = fila;
 		this.columna = columna;
+		if (fila < 1 || columna < 1) throw new IllegalArgumentException("Dimensiones positivas requeridas");
 		this.local = new String [fila+1][columna+1];
 		this.entrada = 0;
 	}
@@ -94,11 +95,11 @@ public class Asiento {
 	//validamos que solo se puedan seleccionar entradas que estan dentro de nuestro arreglo bi dimensional
 	// devuelve la validacion si se puede comprar la entrada
 	public boolean verificarVoleto(int comprarFila, int comprarColumna) {
-		boolean verificar = comprarFila > fila || comprarColumna > columna || comprarColumna == 0 || comprarColumna == 0;
+		boolean verificar = comprarFila < 1 || comprarFila > fila || comprarColumna < 1 || comprarColumna > columna;
 		if (verificar) {
 			System.out.println("Entrada no existe");
 			return false;
-		} else if(local[comprarFila][comprarColumna].equals("1")){
+		} else if(!"L".equals(local[comprarFila][comprarColumna])){
 			System.out.println("Entrada no disponible");
 			return false;
 		}
@@ -109,13 +110,15 @@ public class Asiento {
 	//imprime la entrada
 	//
 	public void comprarEntrada(int comprarFila, int comprarColumna) {
+		if (!verificarVoleto(comprarFila, comprarColumna)) return;
 		int precio = calcularPrecio(comprarFila);
 		entrada += 1;
 		entradaVendida += precio;
+		fechaHoraActual = LocalDateTime.now();
 		local[comprarFila][comprarColumna] = "X";
 		System.out.println("\n**************ENTRADA*****************\n");
 		asignarAsiento(comprarFila);
-		System.out.printf("%nN° Entrada : %s%s%n ",comprarFila,comprarColumna);		
+		System.out.printf("%nNÂ° Entrada : %s%s%n ",comprarFila,comprarColumna);		
 		System.out.printf("%nFecha : %1$td-%1$tm-%1$ty %tT%n",fechaHoraActual);
 		System.out.println("\nEl valor de la entrada es de : $"+ precio);		
 		System.out.println("\n***************************************\n");
@@ -150,7 +153,7 @@ public class Asiento {
 	//recaudacion
 	public void estadisticas() {
 		System.out.println("\n Entradas vendidas : "+entrada);
-		System.out.println("\n Entradas disponibles : "+ (((fila*columna)+1)-entrada));
+		System.out.println("\n Entradas disponibles : "+ ((fila*columna)-entrada));
 		System.out.println("\n Recaudado : "+entradaVendida);
 		
 	}
